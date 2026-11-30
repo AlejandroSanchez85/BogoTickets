@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BogoTickets</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<!-- ================= Inicio de sesión y registro ================= -->
+<div id="pantalla-ingreso" class="ingreso" hidden>
+    <div class="ingreso-marca">
+        <div>
+            <span class="logo grande">BogoTickets</span>
+            <p class="ingreso-lema">Boletas para conciertos, teatro, fútbol, festivales y más en los escenarios de Bogotá.</p>
+        </div>
+        <ul class="ingreso-escenarios">
+            <li>Estadio El Campín</li>
+            <li>Movistar Arena</li>
+            <li>Vive Claro</li>
+            <li>Teatro Mayor</li>
+            <li>Coliseo MedPlus</li>
+            <li>Teatro Colón</li>
+        </ul>
+    </div>
+
+    <div class="ingreso-panel">
+        <nav class="pestanas" aria-label="Acceso">
+            <button type="button" data-acceso="entrar" class="activo">Iniciar sesión</button>
+            <button type="button" data-acceso="registro">Crear cuenta</button>
+        </nav>
+
+        <form id="form-entrar" class="formulario una-columna" novalidate>
+            <h1>Bienvenido</h1>
+            <p class="suave">Ingrese con su correo y contraseña.</p>
+            <label class="campo"><span>Correo</span>
+                <input name="correo" id="entrar-correo" type="email" autocomplete="username"></label>
+            <label class="campo"><span>Contraseña</span>
+                <input name="contrasena" id="entrar-contrasena" type="password" autocomplete="current-password"></label>
+            <button type="submit" class="boton ancho">Ingresar</button>
+            <div id="entrar-mensaje"></div>
+        </form>
+
+        <form id="form-registro" class="formulario una-columna" novalidate hidden>
+            <h1>Crear cuenta de cliente</h1>
+            <!-- Los campos de la persona los arma js/persona.js (también los usan Mi cuenta y Administración) -->
+            <div id="registro-campos"></div>
+            <p class="ayuda">La contraseña debe tener al menos 8 caracteres. Para crear una cuenta se necesitan
+                14 años cumplidos; la fecha de nacimiento sirve para las restricciones de edad de los eventos y no se
+                puede cambiar después.</p>
+            <button type="submit" class="boton ancho">Crear cuenta</button>
+            <div id="registro-mensaje"></div>
+        </form>
+
+        <div class="cuentas-prueba">
+            <p><strong>Cuentas de prueba</strong> · clic para llenar el formulario</p>
+            <button type="button" data-correo="laura.rodriguez92@gmail.com" data-clave="Cliente2026*">
+                <span class="etiqueta rol-cliente">Cliente</span> laura.rodriguez92@gmail.com · Cliente2026*</button>
+            <button type="button" data-correo="sara.medina@gmail.com" data-clave="Cliente2026*">
+                <span class="etiqueta rol-cliente">Cliente de 16 años</span> sara.medina@gmail.com · Cliente2026*</button>
+            <button type="button" data-correo="admin@bogotickets.co" data-clave="Admin2026*">
+                <span class="etiqueta rol-administrador">Administrador</span> admin@bogotickets.co · Admin2026*</button>
+            <button type="button" data-correo="analista@bogotickets.co" data-clave="Analista2026*">
+                <span class="etiqueta rol-analista">Analista</span> analista@bogotickets.co · Analista2026*</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= Aplicación (después de iniciar sesión) ================= -->
+<div id="aplicacion" hidden>
+    <header class="cabecera">
+        <div class="marca">
+            <span class="logo">BogoTickets</span>
+            <span class="lema">Boletería para escenarios de Bogotá</span>
+        </div>
+        <nav class="menu" id="menu" aria-label="Menú principal"></nav>
+        <div class="usuario">
+            <div class="usuario-datos">
+                <span id="usuario-nombre"></span>
+                <span id="usuario-rol" class="etiqueta"></span>
+            </div>
+            <button type="button" id="salir" class="boton chico claro">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="mensaje-global"></div>
+
+        <!-- ---------- Cliente: cartelera ---------- -->
+        <section id="vista-cartelera" class="vista" hidden>
+            <div class="encabezado-vista">
+                <div>
+                    <h2>Cartelera</h2>
+                    <p class="suave" id="cartelera-cuenta"></p>
+                </div>
+                <label class="buscador"><input id="cartelera-buscar" type="search"
+                        placeholder="Buscar artista, evento o escenario"></label>
+            </div>
+            <div class="filtros-cartelera">
+                <div id="cartelera-tipos" class="chips"></div>
+                <label class="campo"><span>Escenario</span><select id="cartelera-escenario"></select></label>
+                <label class="campo"><span>Fecha</span>
+                    <select id="cartelera-fecha">
+                        <option value="">Todas las fechas</option>
+                        <option value="30">Próximos 30 días</option>
+                        <option value="90">Próximos 3 meses</option>
+                    </select></label>
+            </div>
+            <div id="cartelera-mensaje"></div>
+            <div id="cartelera-eventos" class="rejilla-eventos"></div>
+        </section>
+
+        <!-- ---------- Cliente: detalle del evento y compra ---------- -->
+        <section id="vista-evento" class="vista" hidden>
+            <button type="button" id="evento-volver" class="enlace">← Volver a la cartelera</button>
+            <div id="evento-portada" class="portada-evento"></div>
+            <div class="columnas-compra">
+                <div class="tarjeta">
+                    <h3>Elija su localidad</h3>
+                    <p class="fuente">Cupos en tiempo real · vista v_ocupacion_localidad</p>
+                    <div id="evento-localidades" class="lista-localidades"></div>
+                </div>
+                <div class="tarjeta resumen-compra">
+                    <h3>Su compra</h3>
+                    <div id="compra-formulario">
+                        <p class="campo-fijo"><span>Localidad</span><strong id="compra-localidad">Elija una localidad</strong></p>
+                        <div class="campo"><span>Cantidad de boletas</span>
+                            <div class="contador">
+                                <button type="button" id="compra-menos" aria-label="Una boleta menos">−</button>
+                                <output id="compra-cantidad">1</output>
+                                <button type="button" id="compra-mas" aria-label="Una boleta más">+</button>
+                            </div>
+                        </div>
+                        <label class="campo"><span>Método de pago</span>
+                            <select id="compra-metodo">
+                                <option value="TARJETA">Tarjeta de crédito o débito</option>
+                                <option value="PSE">PSE</option>
+                                <option value="EFECTIVO">Efectivo (punto de pago)</option>
+                            </select></label>
+                        <div class="total-compra"><span>Total</span><strong id="compra-total">$ 0</strong></div>
+                        <button type="button" id="compra-confirmar" class="boton ancho" disabled>Comprar boletas</button>
+                        <p class="ayuda">Máximo 10 boletas por compra. Si una de las boletas se queda sin cupo,
+                            la compra completa se rechaza y no se cobra nada.</p>
+                        <p class="aviso-edad" id="compra-edad" hidden></p>
+                    </div>
+                    <div id="compra-mensaje"></div>
+                    <div id="compra-confirmacion" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- Cliente: mis compras ---------- -->
+        <section id="vista-mis-compras" class="vista" hidden>
+            <div class="encabezado-vista">
+                <div>
+                    <h2>Mis compras</h2>
+                    <p class="suave" id="mis-compras-resumen"></p>
+                </div>
+            </div>
+            <nav class="pildoras" id="mis-compras-filtro" aria-label="Filtro de compras">
+                <button type="button" data-filtro="proximas" class="activo">Próximos eventos</button>
+                <button type="button" data-filtro="realizadas">Eventos realizados</button>
+                <button type="button" data-filtro="anuladas">Anuladas</button>
+            </nav>
+            <div id="mis-compras-mensaje"></div>
+            <div id="mis-compras-lista" class="lista-compras"></div>
+        </section>
+
+        <!-- ---------- Cliente: mi cuenta ---------- -->
+        <section id="vista-cuenta" class="vista" hidden>
+            <div class="columnas-cuenta">
+                <div class="tarjeta">
+                    <h2>Mi cuenta</h2>
+                    <p class="suave" id="cuenta-registro"></p>
+                    <form id="form-cuenta" class="formulario una-columna" novalidate>
+                        <div id="cuenta-campos"></div>
+                        <p class="ayuda">El documento y la fecha de nacimiento no se pueden cambiar: identifican a la
+                            persona y se usan para las restricciones de edad. El correo también es su usuario.</p>
+                        <div class="acciones"><button type="submit" class="boton">Guardar cambios</button></div>
+                    </form>
+                    <div id="cuenta-mensaje"></div>
+                </div>
+                <div class="tarjeta zona-peligro">
+                    <h3>Eliminar mi cuenta</h3>
+                    <p class="suave">Solo se puede eliminar una cuenta que nunca ha comprado boletas: las compras se
+                        conservan como registro de la venta.</p>
+                    <button type="button" id="cuenta-eliminar" class="boton peligro">Eliminar mi cuenta</button>
+                    <div id="cuenta-eliminar-mensaje"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- Administrador ---------- -->
+        <section id="vista-admin" class="vista" hidden>
+            <nav class="pildoras" id="admin-menu" aria-label="Administración">
+                <button type="button" data-seccion="eventos" class="activo">Eventos</button>
+                <button type="button" data-seccion="escenarios">Escenarios</button>
+                <button type="button" data-seccion="localidades">Localidades</button>
+                <button type="button" data-seccion="tipos">Tipos de evento</button>
+                <button type="button" data-seccion="precios">Precios</button>
+                <button type="button" data-seccion="clientes">Clientes</button>
+                <button type="button" data-seccion="ventas">Ventas y anulaciones</button>
+                <button type="button" data-seccion="historial">Historial de precios</button>
+            </nav>
+
+            <!-- CRUD: el formulario y la tabla se arman según la entidad elegida (admin.js) -->
+            <div id="admin-crud" class="columnas-admin">
+                <div class="tarjeta">
+                    <h3 id="crud-titulo-form"></h3>
+                    <form id="crud-form" class="formulario una-columna" novalidate>
+                        <div id="crud-campos" class="formulario una-columna"></div>
+                        <div class="acciones">
+                            <button type="submit" class="boton" id="crud-guardar">Guardar</button>
+                            <button type="button" class="boton secundario" id="crud-cancelar">Cancelar</button>
+                        </div>
+                    </form>
+                    <div id="crud-mensaje"></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="encabezado">
+                        <div>
+                            <h3 id="crud-titulo-tabla"></h3>
+                            <p class="fuente" id="crud-fuente"></p>
+                        </div>
+                        <div class="filtros">
+                            <div id="crud-filtros" class="filtros"></div>
+                            <label class="campo"><span>Buscar</span><input id="crud-buscar" type="search"></label>
+                        </div>
+                    </div>
+                    <p class="suave" id="crud-cuenta"></p>
+                    <div id="crud-tabla"></div>
+                </div>
+            </div>
+
+            <div id="admin-precios" hidden>
+                <div class="tarjeta">
+                    <div class="filtros">
+                        <label class="campo ancho"><span>Evento</span><select id="precios-evento"></select></label>
+                    </div>
+                    <p id="precios-info" class="suave"></p>
+                    <p class="ayuda">Cada cambio de precio lo registra el trigger trg_auditar_precio en el historial,
+                        con su correo. Las boletas ya vendidas conservan el precio que se pagó.</p>
+                </div>
+                <div class="columnas-admin">
+                    <div class="tarjeta">
+                        <h3 id="precios-titulo-form">Asignar precio</h3>
+                        <form id="precios-form" class="formulario una-columna" novalidate>
+                            <label class="campo"><span>Localidad</span>
+                                <select name="idLocalidad" id="precios-localidad" data-numero></select></label>
+                            <label class="campo"><span>Precio (COP)</span>
+                                <input name="precio" id="precios-valor" type="number"></label>
+                            <div class="acciones">
+                                <button type="submit" class="boton">Guardar</button>
+                                <button type="button" class="boton secundario" id="precios-cancelar">Cancelar</button>
+                            </div>
+                        </form>
+                        <div id="precios-mensaje"></div>
+                    </div>
+                    <div class="tarjeta">
+                        <h3>Tarifas y cupos del evento</h3>
+                        <p class="fuente">Tabla precio_localidad y vista v_ocupacion_localidad</p>
+                        <div id="precios-tabla"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-ventas" hidden>
+                <div class="tarjeta">
+                    <div class="encabezado">
+                        <div>
+                            <h3>Ventas</h3>
+                            <p class="fuente">Vista v_compras_resumen · GET /api/compras (últimas 200)</p>
+                        </div>
+                        <div class="filtros">
+                            <label class="campo ancho"><span>Evento</span><select id="ventas-evento"></select></label>
+                            <form id="ventas-buscar" class="fila-busqueda" novalidate>
+                                <label class="campo"><span>Compra número</span><input id="ventas-id" type="number"></label>
+                                <button type="submit" class="boton">Ver</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="ventas-mensaje"></div>
+                    <div id="ventas-detalle"></div>
+                    <div id="ventas-tabla"></div>
+                </div>
+            </div>
+
+            <div id="admin-historial" hidden>
+                <div class="tarjeta">
+                    <div class="encabezado">
+                        <div>
+                            <h3>Historial de cambios de precio y aforo</h3>
+                            <p class="fuente">Tabla historial_precios (la llenan los triggers) · GET /api/historial-precios</p>
+                        </div>
+                        <div class="filtros">
+                            <label class="campo ancho"><span>Evento</span><select id="historial-evento"></select></label>
+                        </div>
+                    </div>
+                    <div id="historial-mensaje"></div>
+                    <div id="historial-tabla"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- Analista de ventas ---------- -->
+        <section id="vista-reportes" class="vista" hidden>
+            <nav class="pildoras" id="reportes-menu" aria-label="Reportes">
+                <button type="button" data-reporte="resumen" class="activo">Resumen</button>
+                <button type="button" data-reporte="ocupacion">Ocupación y recaudo</button>
+                <button type="button" data-reporte="baja">Baja ocupación</button>
+                <button type="button" data-reporte="promedio">Tarifas sobre el promedio</button>
+                <button type="button" data-reporte="perfil">Perfil de compradores</button>
+                <button type="button" data-reporte="sin-compras">Clientes sin compras</button>
+                <button type="button" data-reporte="clientes">Comportamiento de compra</button>
+            </nav>
+
+            <div class="reporte" data-reporte="resumen">
+                <div id="resumen-mensaje"></div>
+                <div id="resumen-cifras" class="cifras"></div>
+                <div class="columnas-resumen">
+                    <div class="tarjeta">
+                        <h3>Recaudo por tipo de evento</h3>
+                        <div id="resumen-tipos"></div>
+                    </div>
+                    <div class="tarjeta">
+                        <h3>Escenarios con más recaudo</h3>
+                        <div id="resumen-escenarios"></div>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <h3>Boletas vendidas por mes</h3>
+                    <p class="fuente">Vistas v_boletas_detalle y v_catalogo_eventos · GET /api/reportes/resumen</p>
+                    <div id="resumen-meses" class="columnas-mes"></div>
+                </div>
+            </div>
+
+            <div class="tarjeta reporte" data-reporte="ocupacion" hidden>
+                <div class="encabezado">
+                    <div>
+                        <h3>Ocupación y recaudo por localidad</h3>
+                        <p class="fuente">Vista v_ocupacion_localidad · GET /api/reportes/ocupacion</p>
+                    </div>
+                    <div class="filtros">
+                        <label class="campo ancho"><span>Evento</span><select id="ocupacion-evento"></select></label>
+                    </div>
+                </div>
+                <div id="ocupacion-mensaje"></div>
+                <p id="ocupacion-resumen" class="resumen"></p>
+                <div id="ocupacion-tabla"></div>
+            </div>
+
+            <div class="tarjeta reporte" data-reporte="baja" hidden>
+                <h3>Eventos con baja ocupación</h3>
+                <p class="fuente">Subconsulta en FROM sobre v_ocupacion_localidad · GET /api/reportes/eventos-baja-ocupacion</p>
+                <form id="form-baja" class="fila-busqueda" novalidate>
+                    <label class="campo"><span>Ocupación menor a (%)</span><input id="baja-umbral" type="number" value="50"></label>
+                    <button type="submit" class="boton">Consultar</button>
+                </form>
+                <div id="baja-mensaje"></div>
+                <div id="baja-tabla"></div>
+            </div>
+
+            <div class="tarjeta reporte" data-reporte="promedio" hidden>
+                <h3>Tarifas por encima del promedio</h3>
+                <p class="fuente">Subconsulta escalar en WHERE · GET /api/reportes/precios-sobre-promedio</p>
+                <div id="promedio-mensaje"></div>
+                <p id="promedio-resumen" class="resumen"></p>
+                <div id="promedio-tabla"></div>
+            </div>
+
+            <div class="reporte" data-reporte="perfil" hidden>
+                <div id="perfil-mensaje"></div>
+                <div class="columnas-resumen">
+                    <div class="tarjeta">
+                        <h3>Boletas por género</h3>
+                        <div id="perfil-genero"></div>
+                    </div>
+                    <div class="tarjeta">
+                        <h3>Boletas por rango de edad</h3>
+                        <div id="perfil-edad"></div>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <h3>Departamentos de residencia con más compras</h3>
+                    <p class="fuente">Vistas v_boletas_detalle y v_clientes_publico · GET /api/reportes/perfil-compradores</p>
+                    <div id="perfil-departamento"></div>
+                </div>
+            </div>
+
+            <div class="tarjeta reporte" data-reporte="sin-compras" hidden>
+                <h3>Clientes registrados que nunca han comprado</h3>
+                <p class="fuente">Subconsulta NOT EXISTS · GET /api/reportes/clientes-sin-compras</p>
+                <div id="sin-compras-mensaje"></div>
+                <div id="sin-compras-tabla"></div>
+            </div>
+
+            <div class="tarjeta reporte" data-reporte="clientes" hidden>
+                <h3>Comportamiento de compra por cliente</h3>
+                <p class="fuente">Vista v_clientes_publico (sin documento ni teléfono) · GET /api/reportes/clientes</p>
+                <div id="clientes-mensaje"></div>
+                <div id="clientes-tabla"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        BogoTickets · Proyecto final de Bases de Datos, grupo 020-83 ·
+        <a href="swagger-ui.html" target="_blank" rel="noopener">Documentación de la API (Swagger)</a>
+    </footer>
+</div>
+</body>
+</html>
