@@ -1,0 +1,1253 @@
+:root {
+    --azul-oscuro: #1f3864;
+    --azul: #2e74b5;
+    --azul-claro: #e8f0fa;
+    --acento: #e4572e;
+    --fondo: #f3f5f9;
+    --borde: #d5dce6;
+    --texto: #23272f;
+    --suave: #5f6b7a;
+    --verde: #1e7d45;
+    --verde-claro: #e5f4ea;
+    --rojo: #b42318;
+    --rojo-claro: #fdecea;
+    --ambar: #a15c07;
+    --ambar-claro: #fff4e0;
+    --radio: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Sin esto, una regla display: grid o flex le gana al atributo hidden */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+h1, h2, h3 {
+    margin: 0 0 4px;
+    color: var(--azul-oscuro);
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+.fuente {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--suave);
+}
+
+.suave {
+    margin: 4px 0 10px;
+    color: var(--suave);
+}
+
+.ayuda {
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.resumen {
+    margin: 0 0 12px;
+    font-weight: 600;
+}
+
+/* ---------- Inicio de sesión ---------- */
+
+.ingreso {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 100vh;
+}
+
+.ingreso-marca {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 60px;
+    background: linear-gradient(135deg, #1f3864 0%, #2e4f8f 55%, #e4572e 140%);
+    color: #fff;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo.grande {
+    font-size: 44px;
+}
+
+.ingreso-lema {
+    max-width: 440px;
+    margin: 14px 0 0;
+    font-size: 20px;
+    line-height: 1.4;
+    opacity: 0.92;
+}
+
+.ingreso-escenarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ingreso-escenarios li {
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.ingreso-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 40px 32px;
+}
+
+/* El registro tiene más campos: el panel se ensancha y la marca queda angosta */
+.ingreso.registrando {
+    grid-template-columns: 0.7fr 1.3fr;
+}
+
+.ingreso.registrando .ingreso-panel {
+    max-width: 760px;
+    justify-content: flex-start;
+}
+
+.pestanas {
+    display: flex;
+    border-bottom: 1px solid var(--borde);
+}
+
+.pestanas button {
+    flex: 1;
+    padding: 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--suave);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pestanas button.activo {
+    border-bottom-color: var(--acento);
+    color: var(--azul-oscuro);
+}
+
+.cuentas-prueba {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+    border: 1px dashed var(--borde);
+    border-radius: var(--radio);
+    background: #fff;
+    font-size: 13px;
+}
+
+.cuentas-prueba p {
+    margin: 0 0 4px;
+    color: var(--suave);
+}
+
+.cuentas-prueba button {
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cuentas-prueba button:hover {
+    border-color: var(--azul);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 28px;
+    background: var(--azul-oscuro);
+    color: #fff;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+}
+
+.lema {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.menu button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--radio);
+    background: transparent;
+    color: #dbe5f3;
+    font: inherit;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.menu button.activo {
+    background: #fff;
+    color: var(--azul-oscuro);
+    font-weight: 600;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usuario-datos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 20px 10px;
+}
+
+.pie {
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.pie a {
+    color: var(--azul);
+}
+
+/* ---------- Tarjetas y encabezados ---------- */
+
+.tarjeta {
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.encabezado,
+.encabezado-vista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.encabezado-vista {
+    margin-bottom: 14px;
+}
+
+/* ---------- Pestañas internas ---------- */
+
+.pildoras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.pildoras button,
+.chips button {
+    padding: 7px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pildoras button:hover,
+.chips button:hover {
+    border-color: var(--azul);
+}
+
+.pildoras button.activo,
+.chips button.activo {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+    display: grid;
+    gap: 12px;
+}
+
+.una-columna {
+    grid-template-columns: 1fr;
+}
+
+.dos-columnas {
+    grid-template-columns: 1fr 1fr;
+}
+
+.completo {
+    grid-column: 1 / -1;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--suave);
+}
+
+.campo input,
+.campo select {
+    min-width: 170px;
+    padding: 8px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--texto);
+    font: inherit;
+    font-weight: 400;
+}
+
+.campo input:focus,
+.campo select:focus,
+.buscador input:focus {
+    outline: 2px solid var(--azul-claro);
+    border-color: var(--azul);
+}
+
+.campo input:disabled,
+.campo select:disabled {
+    background: var(--fondo);
+    color: var(--suave);
+}
+
+.campo.ancho select {
+    min-width: 320px;
+}
+
+.campo small {
+    font-weight: 400;
+}
+
+.campo-fijo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--suave);
+}
+
+.campo-fijo strong {
+    font-size: 16px;
+    color: var(--texto);
+}
+
+.filtros,
+.fila-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.fila-busqueda {
+    margin-bottom: 12px;
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.buscador input {
+    width: 340px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    font: inherit;
+}
+
+/* ---------- Datos de una persona (persona.js) ---------- */
+
+.seccion-persona {
+    min-width: 0;                 /* un fieldset no se encoge por defecto */
+    margin: 0 0 14px;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.seccion-persona legend {
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+}
+
+.rejilla-persona {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.una-columna-persona .rejilla-persona {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Un select mide lo que su opción más larga: así se ajusta al ancho de la columna */
+.seccion-persona .campo input,
+.seccion-persona .campo select {
+    min-width: 0;
+    width: 100%;
+}
+
+.grupo-celular {
+    display: flex;
+    gap: 8px;
+}
+
+.grupo-celular select {
+    flex: 0 0 auto;
+    width: 140px !important;
+}
+
+.grupo-celular input {
+    flex: 1;
+    min-width: 0;
+}
+
+.aviso-edad {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 13px;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+    padding: 9px 16px;
+    border: 1px solid var(--azul);
+    border-radius: 6px;
+    background: var(--azul);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #245d93;
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boton.ancho {
+    width: 100%;
+}
+
+.boton.secundario {
+    background: #fff;
+    color: var(--azul);
+}
+
+.boton.secundario:hover {
+    background: var(--azul-claro);
+}
+
+.boton.claro {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: transparent;
+}
+
+.boton.claro:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.boton.peligro {
+    border-color: var(--rojo);
+    background: var(--rojo);
+}
+
+.boton.peligro:hover {
+    background: #8f1c13;
+}
+
+.boton.chico {
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.enlace {
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--azul);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Cartelera ---------- */
+
+.filtros-cartelera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rejilla-eventos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.tarjeta-evento {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta-evento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(31, 56, 100, 0.14);
+}
+
+.banda {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 104px;
+    padding: 14px;
+    color: #fff;
+}
+
+.banda .tipo {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.edad-minima {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 54px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--azul-oscuro);
+    line-height: 1.1;
+}
+
+.dia strong {
+    font-size: 22px;
+}
+
+.dia span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.cuerpo-evento {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+}
+
+.cuerpo-evento h3 {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.lugar {
+    margin: 0;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.pie-evento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.precio-desde {
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.precio-desde strong {
+    display: block;
+    font-size: 17px;
+    color: var(--texto);
+}
+
+/* Color de la banda según el tipo de evento */
+.tipo-1 { background: linear-gradient(135deg, #6a2c91, #c0267d); }
+.tipo-2 { background: linear-gradient(135deg, #17653a, #2fa84f); }
+.tipo-3 { background: linear-gradient(135deg, #8c1c2b, #d2414f); }
+.tipo-4 { background: linear-gradient(135deg, #5e4414, #b8892c); }
+.tipo-5 { background: linear-gradient(135deg, #b23a0b, #f08c2e); }
+.tipo-6 { background: linear-gradient(135deg, #0b6278, #22b8cf); }
+.tipo-7 { background: linear-gradient(135deg, #8d1a99, #e05ad1); }
+.tipo-8 { background: linear-gradient(135deg, #1f2937, #4b5563); }
+.tipo-9 { background: linear-gradient(135deg, #1d4ed8, #4f8cf0); }
+.tipo-10 { background: linear-gradient(135deg, #a14a07, #e0a82e); }
+
+/* ---------- Detalle del evento y compra ---------- */
+
+.portada-evento {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding: 28px;
+    border-radius: var(--radio);
+    color: #fff;
+}
+
+.portada-evento h2 {
+    max-width: 760px;
+    margin: 6px 0;
+    font-size: 28px;
+    color: #fff;
+}
+
+.portada-evento p {
+    margin: 2px 0;
+    opacity: 0.92;
+}
+
+.columnas-compra {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.lista-localidades {
+    display: grid;
+    gap: 8px;
+}
+
+.localidad {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.localidad:hover {
+    border-color: var(--azul);
+}
+
+.localidad.activa {
+    border-color: var(--azul);
+    background: var(--azul-claro);
+    box-shadow: inset 4px 0 0 var(--azul);
+}
+
+.localidad:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.localidad .nombre {
+    font-weight: 600;
+}
+
+.localidad .precio {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.localidad .cupos {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.resumen-compra {
+    position: sticky;
+    top: 16px;
+}
+
+#compra-formulario {
+    display: grid;
+    gap: 14px;
+}
+
+.contador {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.contador button {
+    width: 40px;
+    height: 38px;
+    border: 0;
+    background: var(--fondo);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.contador output {
+    min-width: 52px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texto);
+    text-align: center;
+}
+
+.total-compra {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--borde);
+}
+
+.total-compra strong {
+    font-size: 24px;
+}
+
+.confirmacion {
+    padding: 16px;
+    border: 1px solid #b7dfc4;
+    border-radius: var(--radio);
+    background: var(--verde-claro);
+}
+
+.confirmacion h3 {
+    color: var(--verde);
+}
+
+.codigos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.codigo {
+    padding: 4px 10px;
+    border: 1px dashed var(--verde);
+    border-radius: 6px;
+    background: #fff;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+}
+
+/* ---------- Mis compras ---------- */
+
+.lista-compras {
+    display: grid;
+    gap: 12px;
+}
+
+.compra {
+    display: grid;
+    grid-template-columns: 74px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: #fff;
+}
+
+.compra .dia {
+    border: 1px solid var(--borde);
+}
+
+.compra h3 {
+    font-size: 16px;
+}
+
+.compra .datos {
+    margin: 2px 0;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.compra .lado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.compra .lado strong {
+    font-size: 17px;
+}
+
+.compra .boletas-compra {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid var(--borde);
+}
+
+.compra.anulada {
+    opacity: 0.75;
+}
+
+/* ---------- Mi cuenta ---------- */
+
+.columnas-cuenta {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.zona-peligro {
+    border-color: #f1c5c0;
+}
+
+.zona-peligro h3 {
+    color: var(--rojo);
+}
+
+/* ---------- Tablas ---------- */
+
+.contenedor-tabla {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    padding: 9px 10px;
+    background: var(--azul-claro);
+    color: var(--azul-oscuro);
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+tbody tr:hover {
+    background: #f0f5fc;
+}
+
+tbody tr.seleccionada {
+    background: #fff7e0;
+}
+
+tfoot td {
+    font-weight: 700;
+    border-top: 2px solid var(--borde);
+}
+
+td.numero,
+th.numero {
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.botones {
+    white-space: nowrap;
+    text-align: right;
+}
+
+td.botones .boton + .boton {
+    margin-left: 6px;
+}
+
+.vacio {
+    padding: 14px;
+    color: var(--suave);
+    text-align: center;
+}
+
+/* ---------- Mensajes y etiquetas ---------- */
+
+.alerta {
+    margin: 10px 0;
+    padding: 10px 14px;
+    border-left: 4px solid;
+    border-radius: 6px;
+}
+
+.alerta.exito {
+    border-color: var(--verde);
+    background: var(--verde-claro);
+    color: #14532d;
+}
+
+.alerta.error {
+    border-color: var(--rojo);
+    background: var(--rojo-claro);
+    color: #7a1a12;
+}
+
+.alerta strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.etiqueta.vendida,
+.etiqueta.vigente,
+.etiqueta.disponible {
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.etiqueta.cancelada,
+.etiqueta.anulada,
+.etiqueta.realizado {
+    background: #eceff3;
+    color: var(--suave);
+}
+
+.etiqueta.agotada {
+    background: var(--rojo-claro);
+    color: var(--rojo);
+}
+
+.etiqueta.ultimas {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.etiqueta.rol-cliente {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.etiqueta.rol-administrador {
+    background: #fde8d7;
+    color: #9a3412;
+}
+
+.etiqueta.rol-analista {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.barra {
+    position: relative;
+    width: 110px;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: #e3e8ef;
+}
+
+.barra span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 4px;
+    background: var(--azul);
+}
+
+.barra.llena span {
+    background: var(--rojo);
+}
+
+.detalle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px 18px;
+    margin: 12px 0;
+}
+
+.detalle .rotulo {
+    display: block;
+    font-size: 12px;
+    color: var(--suave);
+}
+
+/* ---------- Tablero del analista ---------- */
+
+.cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.cifra {
+    padding: 16px 18px;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: var(--radio);
+    background: #fff;
+}
+
+.cifra span {
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.cifra strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 21px;
+    color: var(--azul-oscuro);
+    overflow-wrap: anywhere;
+}
+
+.columnas-resumen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.barras {
+    display: grid;
+    gap: 10px;
+}
+
+.barra-fila {
+    display: grid;
+    grid-template-columns: 170px 1fr 120px;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.barra-fila .pista {
+    height: 12px;
+    border-radius: 6px;
+    background: #e3e8ef;
+}
+
+.barra-fila .pista span {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--azul), var(--acento));
+}
+
+.barra-fila .valor {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.columnas-mes {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 220px;
+    padding-top: 10px;
+}
+
+.mes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 100%;
+    font-size: 12px;
+    color: var(--suave);
+}
+
+.mes .columna {
+    width: 100%;
+    max-width: 56px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--acento), var(--azul));
+}
+
+.mes strong {
+    color: var(--texto);
+}
+
+/* ---------- Distribución en columnas ---------- */
+
+/* La tabla puede encogerse (se desplaza dentro de su tarjeta) para no quitarle
+   ancho al formulario */
+.columnas-admin {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 2.4fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.columnas-admin > .tarjeta {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+#admin-precios .columnas-admin,
+#admin-crud {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+    .ingreso.registrando,
+    .rejilla-persona,
+    .ingreso,
+    .columnas-compra,
+    .columnas-admin,
+    .columnas-cuenta,
+    .columnas-resumen,
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .ingreso-marca {
+        padding: 32px 24px;
+    }
+
+    .compra {
+        grid-template-columns: 64px 1fr;
+    }
+
+    .compra .lado {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .barra-fila {
+        grid-template-columns: 110px 1fr 90px;
+    }
+
+    .campo.ancho select {
+        min-width: 0;
+        width: 100%;
+    }
+}
